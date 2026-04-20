@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La fiaba</title>
+  <style>
+    :root {
+      --paper-1: #f1dfbf;
+      --paper-2: #e7cfaa;
+      --paper-3: #d8b683;
+      --text: #222;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #ececec;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+    }
+
+    .pergamena {
+      width: min(920px, 100%);
+      padding: 52px 52px 46px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,0.28), transparent 28%),
+        radial-gradient(circle at 78% 24%, rgba(255,255,255,0.18), transparent 24%),
+        radial-gradient(circle at 50% 75%, rgba(255,255,255,0.12), transparent 30%),
+        linear-gradient(180deg, var(--paper-1), var(--paper-2));
+      border: 14px solid var(--paper-3);
+      border-radius: 28px 36px 30px 34px / 20px 26px 24px 28px;
+      box-shadow: inset 0 0 0 10px rgba(164, 116, 54, 0.08), 0 10px 30px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pergamena::before,
+    .pergamena::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .pergamena::before {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(146, 100, 40, 0.13), transparent 12%),
+        radial-gradient(circle at 90% 14%, rgba(146, 100, 40, 0.10), transparent 10%),
+        radial-gradient(circle at 14% 88%, rgba(146, 100, 40, 0.10), transparent 12%),
+        radial-gradient(circle at 84% 90%, rgba(146, 100, 40, 0.10), transparent 13%);
+      mix-blend-mode: multiply;
+    }
+
+    .pergamena::after {
+      inset: 14px;
+      border-radius: 22px;
+      box-shadow: inset 0 0 40px rgba(141, 97, 39, 0.12);
+    }
+
+    .testo {
+      position: relative;
+      z-index: 1;
+      font-size: 23px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .pergamena {
+        padding: 38px 28px 34px;
+        border-width: 10px;
+      }
+
+      .testo {
+        font-size: 20px;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 10px;
+      }
+
+      .pergamena {
+        padding: 28px 18px 24px;
+        border-width: 8px;
+        border-radius: 22px;
+      }
+
+      .testo {
+        font-size: 17px;
+        line-height: 1.52;
+      }
+
+      p {
+        margin-bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="pergamena">
+    <div class="testo">
+      <p>La <strong>fiaba</strong> è un racconto di origine molto antica, nato nella <strong>tradizione orale</strong>, quando le storie venivano raccontate a voce. Per questo motivo usa un <strong>linguaggio semplice</strong>, con <strong>formule fisse</strong>, <strong>ripetizioni</strong> e spesso anche elementi come <strong>formule magiche</strong> e <strong>filastrocche</strong>, che aiutavano a ricordare e a coinvolgere chi ascoltava.</p>
+
+      <p>La fiaba ha una <strong>struttura</strong> chiara e costante. All’inizio troviamo una situazione di <strong>equilibrio iniziale</strong>, in cui tutto sembra andare bene. Poi avviene una rottura dell’equilibrio, cioè succede qualcosa che crea un problema. A questo punto si sviluppa la storia, con lo <strong>sviluppo</strong>, in cui il protagonista affronta prove e difficoltà. Infine si arriva alla <strong>conclusione</strong>, dove il problema viene risolto.</p>
+
+      <p>I <strong>personaggi</strong> della fiaba sono semplici e ben riconoscibili: possono essere <strong>buoni o cattivi</strong> e spesso sono anche <strong>personaggi magici</strong>, come fate, maghi o creature fantastiche. Le loro azioni seguono uno schema abbastanza fisso, studiato da <strong>Propp</strong>, che ha individuato diverse <strong>funzioni</strong>, cioè azioni tipiche dei personaggi che si ripetono nelle fiabe.</p>
+
+      <p>Il <strong>tempo e il luogo</strong> sono <strong>indefiniti</strong>, cioè non sono precisi. Infatti si usano espressioni come <strong>“C’era una volta...”</strong>, che fanno capire che la storia non è legata a un momento o a un posto preciso, ma può valere sempre e per tutti.</p>
+
+      <p>La fiaba ha una <strong>funzione educativa</strong>: serve a insegnare qualcosa. Spesso trasmette l’idea che <strong>il bene vince sempre</strong> e contiene una <strong>morale</strong>, che però è spesso <strong>implicita</strong>, cioè non viene detta chiaramente ma si capisce dalla storia.</p>
+
+      <p>Il <strong>finale</strong> è quasi sempre positivo: il protagonista supera le difficoltà, ristabilisce l’equilibrio e ottiene una ricompensa, portando la storia verso un <strong>lieto fine</strong>.</p>
+    </div>
+  </main>
+</body>
+</html>
