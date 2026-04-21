@@ -1,138 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La fiaba</title>
   <style>
-    :root {
-      --paper-1: #f1dfbf;
-      --paper-2: #e7cfaa;
-      --paper-3: #d8b683;
-      --text: #222;
+    :root{
+      --bg:#ececec;
+      --paper:#e9e1d2;
+      --paper-2:#ded4c3;
+      --text:#1f1f1f;
     }
 
-    * { box-sizing: border-box; }
+    *{box-sizing:border-box}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: #ececec;
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
       font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
+      line-height:1.42;
+      padding:24px;
     }
 
-    .pergamena {
-      width: min(920px, 100%);
-      padding: 52px 52px 46px;
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .pergamena{
+      position:relative;
+      max-width:1080px;
+      margin:0 auto;
+      padding:72px 78px;
       background:
-        radial-gradient(circle at 20% 18%, rgba(255,255,255,0.28), transparent 28%),
-        radial-gradient(circle at 78% 24%, rgba(255,255,255,0.18), transparent 24%),
-        radial-gradient(circle at 50% 75%, rgba(255,255,255,0.12), transparent 30%),
-        linear-gradient(180deg, var(--paper-1), var(--paper-2));
-      border: 14px solid var(--paper-3);
-      border-radius: 28px 36px 30px 34px / 20px 26px 24px 28px;
-      box-shadow: inset 0 0 0 10px rgba(164, 116, 54, 0.08), 0 10px 30px rgba(0,0,0,0.12);
-      position: relative;
-      overflow: hidden;
+        radial-gradient(circle at 15% 12%, rgba(255,255,255,.45), transparent 18%),
+        radial-gradient(circle at 83% 18%, rgba(255,255,255,.18), transparent 17%),
+        radial-gradient(circle at 18% 83%, rgba(0,0,0,.05), transparent 18%),
+        radial-gradient(circle at 85% 87%, rgba(0,0,0,.06), transparent 20%),
+        linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.03)),
+        var(--paper);
+      border-radius: 42px 36px 48px 34px / 26px 42px 32px 46px;
+      box-shadow:
+        inset 0 0 0 1px rgba(90,70,40,.12),
+        inset 0 0 55px rgba(120,100,65,.08),
+        0 8px 22px rgba(0,0,0,.08);
+      overflow:hidden;
     }
 
     .pergamena::before,
-    .pergamena::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+    .pergamena::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
     }
 
-    .pergamena::before {
+    .pergamena::before{
       background:
-        radial-gradient(circle at 12% 10%, rgba(146, 100, 40, 0.13), transparent 12%),
-        radial-gradient(circle at 90% 14%, rgba(146, 100, 40, 0.10), transparent 10%),
-        radial-gradient(circle at 14% 88%, rgba(146, 100, 40, 0.10), transparent 12%),
-        radial-gradient(circle at 84% 90%, rgba(146, 100, 40, 0.10), transparent 13%);
-      mix-blend-mode: multiply;
+        radial-gradient(circle at 8% 10%, rgba(120,100,70,.12) 0 4%, transparent 5%),
+        radial-gradient(circle at 90% 8%, rgba(120,100,70,.11) 0 4%, transparent 5%),
+        radial-gradient(circle at 6% 95%, rgba(120,100,70,.12) 0 4%, transparent 5%),
+        radial-gradient(circle at 94% 93%, rgba(120,100,70,.12) 0 4%, transparent 5%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(120,100,70,.025) 0 2px, transparent 2px 7px);
+      mix-blend-mode:multiply;
+      opacity:.9;
     }
 
-    .pergamena::after {
-      inset: 14px;
-      border-radius: 22px;
-      box-shadow: inset 0 0 40px rgba(141, 97, 39, 0.12);
+    .pergamena::after{
+      inset:12px;
+      border-radius: 34px 28px 40px 24px / 22px 34px 24px 36px;
+      border:1px solid rgba(100,80,55,.08);
     }
 
-    .testo {
-      position: relative;
-      z-index: 1;
-      font-size: 23px;
-      line-height: 1.45;
-      text-align: center;
+    .testo{
+      position:relative;
+      z-index:1;
+      text-align:center;
+      font-size:clamp(18px, 2.2vw, 29px);
+      font-weight:400;
     }
 
-    p {
-      margin: 0 0 18px;
+    p{
+      margin:0 0 1.45em;
     }
 
-    p:last-child {
-      margin-bottom: 0;
+    strong{
+      font-weight:800;
     }
 
-    strong {
-      font-weight: 800;
-    }
-
-    @media (max-width: 900px) {
-      .pergamena {
-        padding: 38px 28px 34px;
-        border-width: 10px;
-      }
-
-      .testo {
-        font-size: 20px;
-        line-height: 1.5;
-      }
-    }
-
-    @media (max-width: 560px) {
-      body {
-        padding: 10px;
-      }
-
-      .pergamena {
-        padding: 28px 18px 24px;
-        border-width: 8px;
-        border-radius: 22px;
-      }
-
-      .testo {
-        font-size: 17px;
-        line-height: 1.52;
-      }
-
-      p {
-        margin-bottom: 14px;
-      }
+    @media (max-width: 900px){
+      body{padding:14px}
+      .pergamena{padding:42px 24px}
+      .testo{font-size:clamp(17px, 4.6vw, 24px); line-height:1.5}
     }
   </style>
 </head>
 <body>
-  <main class="pergamena">
-    <div class="testo">
-      <p>La <strong>fiaba</strong> è un racconto di origine molto antica, nato nella <strong>tradizione orale</strong>, quando le storie venivano raccontate a voce. Per questo motivo usa un <strong>linguaggio semplice</strong>, con <strong>formule fisse</strong>, <strong>ripetizioni</strong> e spesso anche elementi come <strong>formule magiche</strong> e <strong>filastrocche</strong>, che aiutavano a ricordare e a coinvolgere chi ascoltava.</p>
+  <div class="wrap">
+    <section class="pergamena">
+      <div class="testo">
+        <p>
+          La <strong>fiaba</strong> è un racconto di origine molto antica, nato nella <strong>tradizione<br>
+          orale</strong>, quando le storie venivano tramandate a voce.<br>
+          Per questo utilizza un <strong>linguaggio</strong> semplice, con <strong>formule magiche</strong> e<br>
+          <strong>filastrocche</strong>. Questi elementi aiutavano a ricordare il racconto.
+        </p>
 
-      <p>La fiaba ha una <strong>struttura</strong> chiara e costante. All’inizio troviamo una situazione di <strong>equilibrio iniziale</strong>, in cui tutto sembra andare bene. Poi avviene una rottura dell’equilibrio, cioè succede qualcosa che crea un problema. A questo punto si sviluppa la storia, con lo <strong>sviluppo</strong>, in cui il protagonista affronta prove e difficoltà. Infine si arriva alla <strong>conclusione</strong>, dove il problema viene risolto.</p>
+        <p>
+          La fiaba presenta una <strong>struttura chiara</strong>.<br>
+          All’inizio troviamo una situazione di <strong>equilibrio</strong>, in cui tutto appare<br>
+          ordinato. Poi avviene una <strong>rottura</strong> dell’equilibrio, cioè un evento che introduce un problema.<br>
+          Segue lo <strong>sviluppo</strong>, durante il quale il protagonista affronta prove e<br>
+          ostacoli. Infine si giunge alla <strong>conclusione</strong>, in cui il problema viene risolto<br>
+          e torna l’equilibrio.
+        </p>
 
-      <p>I <strong>personaggi</strong> della fiaba sono semplici e ben riconoscibili: possono essere <strong>buoni o cattivi</strong> e spesso sono anche <strong>personaggi magici</strong>, come fate, maghi o creature fantastiche. Le loro azioni seguono uno schema abbastanza fisso, studiato da <strong>Propp</strong>, che ha individuato diverse <strong>funzioni</strong>, cioè azioni tipiche dei personaggi che si ripetono nelle fiabe.</p>
+        <p>
+          I <strong>personaggi</strong> della fiaba sono tipici e facilmente riconoscibili: si<br>
+          distinguono in <strong>buoni</strong> e <strong>cattivi</strong> e spesso ci sono <strong>personaggi magici</strong><br>
+          come fate, maghi o creature straordinarie.<br>
+          Le loro azioni seguono uno schema ricorrente, studiato da Vladimir<br>
+          <strong>Propp</strong>, che ha individuato diverse funzioni, cioè <strong>azioni tipiche</strong> che si<br>
+          ripetono nelle fiabe.
+        </p>
 
-      <p>Il <strong>tempo e il luogo</strong> sono <strong>indefiniti</strong>, cioè non sono precisi. Infatti si usano espressioni come <strong>“C’era una volta...”</strong>, che fanno capire che la storia non è legata a un momento o a un posto preciso, ma può valere sempre e per tutti.</p>
+        <p>
+          Il <strong>tempo</strong> e il <strong>luogo</strong> sono <strong>indefiniti</strong>, cioè non precisi.<br>
+          Espressioni come “C’era una volta...” indicano che la storia non è legata<br>
+          a un momento o a un luogo specifico, ma ha un valore universale, valido<br>
+          sempre e per tutti.
+        </p>
 
-      <p>La fiaba ha una <strong>funzione educativa</strong>: serve a insegnare qualcosa. Spesso trasmette l’idea che <strong>il bene vince sempre</strong> e contiene una <strong>morale</strong>, che però è spesso <strong>implicita</strong>, cioè non viene detta chiaramente ma si capisce dalla storia.</p>
+        <p>
+          La fiaba ha una <strong>funzione educativa</strong>: insegnare e trasmettere valori.<br>
+          Spesso comunica che il bene prevale sul male e contiene una <strong>morale</strong>,<br>
+          generalmente <strong>implicita</strong>, cioè non espressa direttamente ma<br>
+          comprensibile attraverso la storia.
+        </p>
 
-      <p>Il <strong>finale</strong> è quasi sempre positivo: il protagonista supera le difficoltà, ristabilisce l’equilibrio e ottiene una ricompensa, portando la storia verso un <strong>lieto fine</strong>.</p>
-    </div>
-  </main>
+        <p>
+          Il <strong>finale</strong> è quasi sempre <strong>positivo</strong>: il protagonista supera le difficoltà,<br>
+          ristabilisce l’equilibrio e ottiene una ricompensa, portando la storia a un<br>
+          lieto fine.
+        </p>
+      </div>
+    </section>
+  </div>
 </body>
 </html>
